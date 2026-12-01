@@ -1,0 +1,149 @@
+body {
+    font-family: Arial;
+    color: #333;
+    padding: 20vh;
+    line-height: 1.5em;
+
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     
+    text-align: center;
+    align-content: center;
+
+    background-color: aqua;
+}
+
+#startgame {
+    position: absolute;
+  inset: 0;
+  place-self: center;
+}
+
+button { 
+    padding: 10px;
+    background-color: black;
+    color: white;
+}
+
+#roll,
+#rollagain {
+        all: unset;
+        cursor: pointer;
+
+        background-image: url('images/attack.gif');
+        background-size: cover;
+        background-position: center; /* Keeps the focal point centered */
+        background-repeat: no-repeat;
+        width: 300px;
+        height: 60px;
+}
+
+#die {
+    width: 70px;
+}
+
+#pass {
+        all: unset;
+        cursor: pointer;
+
+        background-image: url('images/pass.gif');
+        background-size: cover;
+        background-position: center; /* Keeps the focal point centered */
+        background-repeat: no-repeat;
+        width: 300px;
+        height: 60px;
+}
+
+#quit {
+    position: absolute;
+    left: 20px;
+    top: 10px;
+
+    background-color: black;
+    color: white;
+}
+
+#score {
+    position: absolute;
+    top: 25vh;
+    left: 35%;
+    margin: auto 0;
+    max-width: fit-content;
+    padding-bottom: 50px;
+}
+
+#playerturn {
+
+}
+
+
+div {
+    margin-inline: auto;
+    align-items: center;
+}
+
+#gamecontrol, #score {
+
+}
+
+#game {
+    padding-top: 50px;
+    top: 70vh;
+}
+
+#actions {
+    
+}
+
+#character1 {
+    position: absolute;
+    right: 100px;
+    top: 35vh;
+
+    height: 400px;
+    width: 300px;
+   /* background-color: red;*/
+
+    background-image: url('images/bunny2.gif');
+    background-size: cover;
+    background-position: center; /* Keeps the focal point centered */
+    background-repeat: no-repeat;
+  
+}
+
+#character1:hover {
+    background-color: rgb(255, 126, 126);
+}
+
+#character2 {
+    position: absolute;
+    left: 100px;
+    top: 35vh;
+
+    height: 400px;
+    width: 300px;
+    /*background-color: blue;*/
+
+    background-image: url('images/bunny.gif');
+    background-size: cover;
+    background-position: center; /* Keeps the focal point centered */
+    background-repeat: no-repeat;
+}
+
+#character2:hover {
+    background-color: rgb(126, 190, 255);
+}
+
+
+.normal {
+    background-color: rgb(172, 172, 172);
+}
+
+.injured {
+    background-color: rgb(60, 60, 60);
+    transform: rotate(360);
+}
+
+.defeated {
+        background-color: rgb(0, 0, 0);
+}
