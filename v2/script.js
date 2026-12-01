@@ -1,136 +1,127 @@
-
 (function(){
-    "use strict";
-    console.log("reading js");
-    
-  const clearButton = document.getElementById('clear-btn');
-  clearButton.addEventListener('click', () => {
-    document.querySelectorAll('.character').forEach(el => el.remove());
-  });
+    'use strict';
+    console.log('reading JS');
 
-    //background image changes
-    // list the paths to your images inside the folder
-    const images = [
-      'lotusmana/1.webp',
-      'lotusmana/2.webp',
-      'lotusmana/3.webp',
-      'lotusmana/4.webp'
-    ];
+    const startGame = document.querySelector('#startgame');
+    const gameControl = document.querySelector('#gamecontrol');
+    const game = document.querySelector('#game');
+    const score = document.querySelector('#score');
+    const actionArea = document.querySelector('#actions');
 
-    let currentIndex = 0;
-    const background = document.querySelector('#window-bg');
-    const leftbutton = document.querySelector('#left');
-    const rightbutton = document.querySelector('#right');
+    //added sprites
+    const player1 = document.querySelector('.character1');
+    const player2 = document.querySelector('.character2');
 
-    // Next button click
-    rightbutton.addEventListener('click', () => {
-    currentIndex = (currentIndex + 1) % images.length; // Loops back to 0 at the end
-    updateBackground();
+    const gameData = { //all dice roll options, all have custom visuals
+	dice: ['1.gif', '2.gif', '3.gif', 
+		   '4.gif', '5.gif', '6.gif'],
+	players: ['Player One', 'Player Two'],
+	score: [0, 0],
+	roll1: 0,
+	roll2: 0,
+	rollSum: 0,
+	index: 0, //starts at player 1 on default, 0
+	gameEnd: 29
+};
+
+
+   const p1score = document.querySelector('.health1');
+   const p2score = document.querySelector('.health2');
+
+    let health1 = 30 - gameData.score[1];
+    let health2 = 30 - gameData.score[0];
+
+      
+function setUpTurn() {
+    p2score.innerHTML = `${health1}`;
+    p1score.innerHTML = `${health2}`;
+
+    game.innerHTML = `<p id ="playerturn">${gameData.players[gameData.index]}'s turn</p>`;
+    actionArea.innerHTML = '<button id = "roll"></p>';
+    document.querySelector('#roll').addEventListener('click', function (){
+        throwDice();
+    });
+};
+
+startGame.addEventListener('click', function() {
+    gameData.indec = Math.round(Math.random());
+    console.log(gameData.index);
+
+    gameControl.innerHTML = '<h2></>';
+    gameControl.innerHTML += '<button id = "quit">Restart</>';
+
+    document.querySelector('#quit').addEventListener('click', function () {
+        location.reload();     
     });
 
-    // Previous button click
-    leftbutton.addEventListener('click', () => {
-    currentIndex = (currentIndex - 1 + images.length) % images.length; // Loops to last image if at 0
-    updateBackground();
+setUpTurn();
+
 });
 
 
-function updateBackground() {
-background.style.backgroundImage = `url('${images[currentIndex]}')`;
+function throwDice() {
+    actionArea.innerHTML = '';
+    gameData.roll1 = Math.floor(Math.random()*6)+1;
+    gameData.roll2 = Math.floor(Math.random()*6)+1;
+    game.innerHTML = `<p id = "playerturn">${gameData.players[gameData.index]}'s turn</p>`;
+    game.innerHTML += `<img id = "die" src = "images/${gameData.dice[gameData.roll1-1]}"> <img id = "die" src = "images/${gameData.dice[gameData.roll2-1]}">`;
+    gameData.rollSum = gameData.roll1 + gameData.roll2
+
+    if (gameData.rollSum === 2) {
+            game.innerHTML += '<p>Oh snap! Snake eyes!</p>';
+            gameData.index ? (gameData.index = 0) : (gameData.index = 1);
+            setTimeout(setUpTurn, 1000);
+    }
+    else if (gameData.roll1 === 1 || gameData.roll2 === 1)  {
+        //rememeber this, changes turn; below is if player is 0/1, change
+            gameData.index ? (gameData.index = 0) : (gameData.index = 1);
+            game.innerHTML += `<p>Sorry, one of your rolls was a one, switching to ${gameData.players[gameData.index]}</p>`;
+            setTimeout(setUpTurn, 1000);
+    }
+    else {
+            console.log('neither die was a 1, game continues')
+            gameData.score[gameData.index] = gameData.score[gameData.index] + gameData.rollSum;
+            actionArea.innerHTML = '<button id = "rollagain"></button><button id = "pass"></button>'; 
+            showCurrentScore();
+            document.querySelector('#rollagain').addEventListener('click', function() {
+            throwDice();
+    });
+
+        document.querySelector('#pass').addEventListener('click', function() {
+        gameData.index ? (gameData.index = 0) : (gameData.index = 1);
+        setUpTurn();
+    })
+     checkWinningCondition();
+} 
+}//end of throw dice
+
+
+
+//add if statements for different score counts in here i.e sprite changes
+function checkWinningCondition() {
+    //experiment here
+      if(gameData.score[gameData.index] >= 3) { 
+            console.log(`${gameData.players[gameData.index]} attacked!`);
+            //document.querySelector('#character1').classList.add('injured');
+            player1.classList.add('injured');
+      }
+ 
+      //health numbe
+
+    //keep below
+    if(gameData.score[gameData.index] > gameData.gameEnd) {
+        score.innerHTML = `<h2>${gameData.players[gameData.index]} wins with ${gameData.score[gameData.index]} points!`;
+
+        actionArea.innerHTML = '';
+        game.innerHTML = '<div id="restart"></div>';
+        //document.querySelector('#quit').innerHTML = 'New Game?';
+    } else {
+        showCurrentScore();
+    }
 }
 
-// set initial background on page load
-updateBackground();
-
-
-
-//character spawns
-const spawnBtn = document.getElementById('spawn-btn');
-
-
-        spawnBtn.addEventListener('click', () => {
-            // create character element
-            const char = document.createElement('div');
-            char.classList.add('character');
-            
-
-            // set a random initial position near the center of the screen
-            const randomX = Math.random() * (window.innerWidth - 100) + 20;
-            const randomY = Math.random() * (window.innerHeight - 100);
-            char.style.left = `${randomX}px`;
-            char.style.top = `${randomY}px`;
-
-            // attach drag-and-drop capability
-            makeDraggable(char);
-
-            // add to document
-            document.body.appendChild(char);
-        });
-
-        //put all drag and drop interactions inside one function
-        function makeDraggable(element) {
-            let currentX; let currentY;
-            let initialX; let initialY;
-            let xOffset = 0; let yOffset = 0;
-            let active = false;
-
-            // handles both mouse and touch inputs
-            element.addEventListener('mousedown', dragStart);
-            element.addEventListener('touchstart', dragStart, { passive: false });
-
-            document.addEventListener('mousemove', drag);
-            document.addEventListener('touchmove', drag, { passive: false });
-
-            document.addEventListener('mouseup', dragEnd);
-            document.addEventListener('touchend', dragEnd);
-
-            
-            function dragStart(e) {
-
-                // get coordinates for touch or mouse
-                const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
-                const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
-
-                // track the starting coordinates
-                initialX = clientX - xOffset;
-                initialY = clientY - yOffset;
-
-                if (e.target === element) {
-                    active = true;
-                }
-            }
-
-            function drag(e) {
-                if (active) {
-                    e.preventDefault(); // prevents defualt scrolling on mobile
-
-                    // bring dragged character to the front; date is always increasing so Z increases
-                    element.style.zIndex = Date.now();
-                
-                    const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-                    const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
-
-                    currentX = clientX - initialX;
-                    currentY = clientY - initialY;
-
-                    xOffset = currentX;
-                    yOffset = currentY;
-
-                    // apply the transform to move the character
-                    element.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-                    element.classList.add('is-dragging');
-                    
-                }
-            }
-
-            function dragEnd() {
-                active = false;
-                element.classList.remove('is-dragging');
-            }
-        } //end of character click and drags
-
-
-        
-
+function showCurrentScore() {
+      score.innerHTML = `<p>The score is currently <strong>${gameData.players[0]}: ${gameData.score[0]}</strong> and <strong> ${gameData.players[1]}: ${gameData.score[1]}</strong></p>`;
+}
 
 })();

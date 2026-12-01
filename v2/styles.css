@@ -1,121 +1,170 @@
-
 body {
-      margin: 0;
-      /*height: 100vh;*/
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: #2b2b2b;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      font-family: sans-serif;
+    font-family: Arial;
+    color: #333;
+    padding: 20vh;
+    line-height: 1.5em;
+
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     
+    text-align: center;
+    align-content: center;
+    background-color: aqua;
 }
-
-
-#description {
-  position: absolute;
-
-  top: 50px;
-  left: 25vw;
-  width: 60vw;
-  max-width: 600px;
-  
-  display: block;
-  background-color: black;
-
-  font-size: medium;
-  color: white;
-   z-index: 1;  
-}
-
-.bg-container {
-  width: 100vw;
-  height: 100vh;
-  background-size: cover;
-  background-position: center;
-  transition: background-image 0.5s ease-in-out;
-  position: relative;
-}
-
 
 main {
-  font-family: monospace;
-  margin: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
+    width: 500px;
+   /* background-color: rgb(233, 233, 233); */
 }
 
 
-button {
-    padding: 12px 24px;
-    font-size: 16px;
-    font-weight: bold;
-    background-color: #010101;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-
-    z-index: 1000;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-}
-
-#spawn-btn:hover {
-    background-color: #2b2b2b;
+#gamecontainer {
+    align-items: center;     
+    text-align: center;
 }
 
 
-.character {
-    position:absolute;
-    top: random(20%, 80%);
-    left: random(0%, 90%);
-
-     width: 10vw;
-     max-width: 100px;
-     aspect-ratio: 4 / 9;
-   /* width: 12vw;
-    height: 30vw; */
-    align-items: center;
-    justify-content: center;
-    
-
-  /*lets cursor make a hand when hover*/
-    cursor: grab;
-    background-image: url('images/wigglycat-ezgif.com-crop.gif');
-    background-size: cover;      
-    background-position: center;  
-    background-repeat: no-repeat;
-
-}
-
-.character:nth-child(4n + 2) {  transform: scaleX(-1); width: 8vw;}
-.character:nth-child(4n + 4) {  transform: scaleX(-1); width: 8vw;}
-
-
-.character.is-dragging {
-    cursor: grabbing;
-
-    background-image: url('images/wigglypaintcatheld1-ezgif.com-crop.gif');
-    align-items: center;
-    justify-content: center;
-  
-    background-size: cover;      
-    background-position: center;  
-    background-repeat: no-repeat; 
-}
-
-.character:nth-child(4n + 2) {  transform: scaleX(-1); }
-.character:nth-child(4n + 4) {  transform: scaleX(-1); }
-
-
-
-
-footer {
+#startgame {
     position: absolute;
-    bottom: 40px;
-    z-index: 1; 
+    inset: 0;
+    place-self: center;
+}
+
+button { 
+    padding: 10px;
+    background-color: black;
+    color: white;
+}
+
+#roll,
+#rollagain {
+        all: unset;
+        cursor: pointer;
+
+        background-image: url('images/attack.gif');
+        background-size: cover;
+        background-position: center; /* Keeps the focal point centered */
+        background-repeat: no-repeat;
+        width: 300px;
+        height: 60px;
+}
+
+#die {
+    width: 70px;
+}
+
+#pass {
+        all: unset;
+        cursor: pointer;
+
+        background-image: url('images/pass.gif');
+        background-size: cover;
+        background-position: center; /* Keeps the focal point centered */
+        background-repeat: no-repeat;
+        width: 300px;
+        height: 60px;
+}
+
+#quit {
+    position: absolute;
+    left: 20px;
+    top: 10px;
+
+    background-color: black;
+    color: white;
+}
+
+#score {
+    top: 25vh;
+    margin: auto 0;
+}
+
+#playerturn {
+
+}
+
+
+div {
+    margin-inline: auto;
+    align-items: center;
+}
+
+
+#game {
+    padding-top: 30px;
+    top: 70vh;
+
+     min-width: 400px;
+}
+
+#actions {
+    
+}
+
+.health1 {
+    top: 30vh;
+    position: absolute;
+    left: 200px;
+}
+
+.health2 {
+    top: 30vh;
+    position: absolute;
+    right: 200px;
+}
+
+
+.character1 {
+    position: absolute;
+    right: 100px;
+    top: 35vh;
+
+
+    height: 400px;
+    width: 300px;
+   /* background-color: red;*/
+
+    background-image: url('images/bunny2.gif');
+    background-size: cover;
+    background-position: center; /* Keeps the focal point centered */
+    background-repeat: no-repeat;
+  
+}
+
+.character1:hover {
+    background-color: rgb(255, 126, 126);
+}
+
+.character2 {
+    position: absolute;
+    left: 100px;
+    top: 35vh;
+
+    height: 400px;
+    width: 300px;
+    /*background-color: blue;*/
+
+    background-image: url('images/bunny.gif');
+    background-size: cover;
+    background-position: center; /* Keeps the focal point centered */
+    background-repeat: no-repeat;
+}
+
+.character2:hover {
+    background-color: rgb(126, 190, 255);
+}
+
+
+#normal {
+    background-color: rgb(172, 172, 172);
+}
+
+#injured {
+    background-color: rgb(60, 60, 60);
+    height: 600px;
+    transform: rotate(360);
+}
+
+#defeated {
+        background-color: rgb(0, 0, 0);
 }
