@@ -9,8 +9,8 @@
     const actionArea = document.querySelector('#actions');
 
     //added sprites
-    const player1 = document.querySelector('#character1');
-    const player2 = document.querySelector('#character2');
+    const player1 = document.querySelector('.character1');
+    const player2 = document.querySelector('.character2');
 
     const gameData = { //all dice roll options, all have custom visuals
 	dice: ['1.gif', '2.gif', '3.gif', 
@@ -90,10 +90,10 @@ function throwDice() {
 //add if statements for different score counts in here i.e sprite changes
 function checkWinningCondition() {
     //experiment here
-      if(gameData.score >= 3) { 
-            console.log("injured!");
-            document.querySelector('#character1').classList.add('injured');
-            //player1.classList.add('injured');
+      if(gameData.score[gameData.index] >= 3) { 
+            console.log(`${gameData.players[gameData.index]} attacked!`);
+            //document.querySelector('#character1').classList.add('injured');
+            player1.classList.add('injured');
       }
 
     //keep below

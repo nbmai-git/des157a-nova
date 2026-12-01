@@ -9,14 +9,25 @@ body {
     align-items: center;     
     text-align: center;
     align-content: center;
-
     background-color: aqua;
 }
 
+main {
+    width: 500px;
+   /* background-color: rgb(233, 233, 233); */
+}
+
+
+#gamecontainer {
+    align-items: center;     
+    text-align: center;
+}
+
+
 #startgame {
     position: absolute;
-  inset: 0;
-  place-self: center;
+    inset: 0;
+    place-self: center;
 }
 
 button { 
@@ -64,12 +75,8 @@ button {
 }
 
 #score {
-    position: absolute;
     top: 25vh;
-    left: 35%;
     margin: auto 0;
-    max-width: fit-content;
-    padding-bottom: 50px;
 }
 
 #playerturn {
@@ -82,23 +89,23 @@ div {
     align-items: center;
 }
 
-#gamecontrol, #score {
-
-}
 
 #game {
-    padding-top: 50px;
+    padding-top: 30px;
     top: 70vh;
+
+     min-width: 400px;
 }
 
 #actions {
     
 }
 
-#character1 {
+.character1 {
     position: absolute;
     right: 100px;
     top: 35vh;
+
 
     height: 400px;
     width: 300px;
@@ -111,11 +118,11 @@ div {
   
 }
 
-#character1:hover {
+.character1:hover {
     background-color: rgb(255, 126, 126);
 }
 
-#character2 {
+.character2 {
     position: absolute;
     left: 100px;
     top: 35vh;
@@ -130,20 +137,21 @@ div {
     background-repeat: no-repeat;
 }
 
-#character2:hover {
+.character2:hover {
     background-color: rgb(126, 190, 255);
 }
 
 
-.normal {
+#normal {
     background-color: rgb(172, 172, 172);
 }
 
-.injured {
+#injured {
     background-color: rgb(60, 60, 60);
+    height: 600px;
     transform: rotate(360);
 }
 
-.defeated {
+#defeated {
         background-color: rgb(0, 0, 0);
 }
