@@ -79,10 +79,6 @@ button {
     margin: auto 0;
 }
 
-#playerturn {
-
-}
-
 
 div {
     margin-inline: auto;
@@ -97,9 +93,6 @@ div {
      min-width: 400px;
 }
 
-#actions {
-    
-}
 
 .health1 {
     top: 30vh;

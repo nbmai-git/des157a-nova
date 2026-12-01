@@ -28,8 +28,8 @@
    const p1score = document.querySelector('.health1');
    const p2score = document.querySelector('.health2');
 
-    let health1 = 30 - gameData.score[1];
-    let health2 = 30 - gameData.score[0];
+    let health1 = 30 - parseInt(gameData.score[1]);
+    let health2 = 30 - parseInt(gameData.score[0]);
 
       
 function setUpTurn() {
@@ -48,7 +48,7 @@ startGame.addEventListener('click', function() {
     console.log(gameData.index);
 
     gameControl.innerHTML = '<h2></>';
-    gameControl.innerHTML += '<button id = "quit">Restart</>';
+    gameControl.innerHTML += '<button id = "quit">Quit</>';
 
     document.querySelector('#quit').addEventListener('click', function () {
         location.reload();     
