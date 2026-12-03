@@ -13,8 +13,8 @@
     const player2 = document.querySelector('.character2');
 
     const gameData = { //all dice roll options, all have custom visuals
-	dice: ['1.gif', '2.gif', '3.gif', 
-		   '4.gif', '5.gif', '6.gif'],
+	dice: ['1.GIF', '2.GIF', '3.GIF', 
+		   '4.GIF', '5.GIF', '6.GIF'],
 	players: ['Player One', 'Player Two'],
 	score: [0, 0],
 	roll1: 0,
